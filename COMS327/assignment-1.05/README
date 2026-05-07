@@ -1,0 +1,37 @@
+Sources for Assignment 1.05, implementing PC movement and ncurses for the Pokémon project.
+
+## Implementation
+
+This implementation updates the codebase to run with ncurses, including adding colors. The specific color palette
+used is that of the Commodore 64, pulling the specific RGB values from Lospec. Since the screen does not clear, it
+is not required that we redraw the entire viewport every frame. However, I have elected to redraw the entire
+viewport every frame regardless, as it is more aligned with the NES-style that I am most familiar with (and while
+it is less efficient to do it in this way, the actual runtime is not noticeably impacted). Furthermore, it is not
+specified that it cannot be done this way in the project specifications.
+The provided input scheme has been implemented as is. Note that pressing 'q' will quit the game from any screen.
+In addition to the provided input scheme, I have added in the modern 'wasd' and 'arrow keys' for 4-directional
+movement when in the overworld screen. As of current, this does not provide any conflicts, though if one arises
+in the future I will remove these additional movement commands.
+When the player moves into a non-defeated NPC or a non-defeated NPC moves into the player, the game will
+transition to the battle scene. Currently, this just displays some placeholder text and instructions to return
+from the menu. When an NPC is defeated, it will be drawn in a grey color, whereas non-defeated npcs are drawn in
+white. This coloring is also mirrored in the trainer list. When a hiker or rival is defeated, they will simply
+stop moving.
+The top line in the overworld screen is used to provide some information to the player, such as if they input an
+invalid command or attempt to move into an invalid space. The bottom two lines are currently left blank, as the
+project description claims these lines will be handled in a later assignment.
+When the player is standing on a Center or Market, they may press the '>' key to transition to the center or market
+screens, respectively. These currently display the name of the building, and information regarding how to return
+to the overworld screen.
+
+## Known Issues
+
+Note that some screen transitions may have a brief delay before they occur. Most notably, this is found when
+returning to the overworld screen, particularly from the battle screen and the trainer list screen. This can be
+considered a bug, however it does not actually impact the functionality -- the transition still occurs, even
+though it is briefly delayed for some currently unknown reason.
+
+## Running the Program
+
+The program will run as is, once made. If the source code will not compile via the Makefile, please try again on
+the actual pyrite virtual machine.

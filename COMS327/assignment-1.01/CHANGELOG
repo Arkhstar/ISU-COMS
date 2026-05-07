@@ -1,0 +1,5 @@
+27/1 15:55	Begin implementation of terrain, generating a box of '%' filled with '.'
+30/1 12:33	Implemented simplistic terrain generation that places circular 'patches' of tiles
+3/2  13:23	Improved terrain generation to be seed-based, and loosely imitate wave function collapse
+3/2  13:32	Implemented simplistic road generation
+4/2  17:23	Implemented center and market placement

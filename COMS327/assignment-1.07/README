@@ -1,0 +1,32 @@
+Sources for Assignment 1.06, parsing CSV files.
+
+## Implementation
+
+This implementation creates two new namespaces within the project: CSV and CSVDataTypes. CSVDataTypes holds
+a struct for each CSV file that can be parsed, and CSV provides some functions to locate and parse each CSV file.
+Specifically, it will search first in /share/cs327/pokedex/pokedex/data/csv/ and then in
+$HOME/.poke327/pokedex/pokedex/data/csv/ for the files. If a file cannot be found, it will cite which file is
+missing in an error message before terminating.
+
+If only a single command line argument is provided, the program will check it against the list of provided
+parameters. If it hits a match, it will attempt to locate the corresponding CSV file, parse it, and print it to
+standard output. If it cannot find the file, it will send an error message before terminating. Alternatively,
+if the provided single argument is not within the list, it will send an error message to standard output before
+terminating.
+
+If no arguments are provided (or if the specific --numtrainers ### switch is provided) the game will launch as
+before. However, it will first attempt to parse all of the CSV files, storing their data in a set of vectors. If
+this process fails, i.e. a CSV file is missing, it will provide an error message as above and terminate. Elsewise,
+it will continue, initializing curses and the rest of the game.
+
+## Bug Fixes
+
+With respect to the prior SIGSEGV bug (see assignment 1.06), I believe it has been resolved. Typos in trainer ai
+functions. I can no longer get the SIGSEGV to occur, but it was rare enough initially. If it pops up for you
+while testing (though it does not interact with any of the new code you should be testing), do bring it to my
+awareness, that I may strike it down once more. Unless elsewise claimed, I will state this as resolved.
+
+## Running the Program
+
+The program will run as is, once made. If the source code will not compile via the Makefile, please try again on
+the pyrite virtual machine.

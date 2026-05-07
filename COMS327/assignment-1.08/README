@@ -1,0 +1,32 @@
+Sources for Assignment 1.08, loading and giving Pokémon to trainers.
+
+## Implementation
+
+When the game first launches, the player is presented with the choice of three randomly generated level one
+Pokémon, which are selectable using the 1, 2, 3 keys. Once a Pokémon is selected, the game will go to the map
+as before. The player's current party is displayed one-at-a-time on the bottom-most row of the screen,
+particularly only showing the name of the Pokémon at this time. Every 16 drawn frames, the Pokémon displayed
+on the line rotates to the next in the party.
+
+When moving onto a tall grass tile, there is a 10% chance for a Wild Encounter to occur. This launches the battle
+screen against a single Pokémon opponent. When the Wild Encounter concludes (via [esc] key), if the player has
+less than 6 Pokémon in the party, the encountered pokemon will be added to the party. This can be checked via
+the display at the bottom of the map menu. If the player has 6 Pokémon in their party, the wild Pokémon is not
+captured (as there are no PC boxes).
+
+The battle screen has been updated to display the name, level, types, stats, and moves (of which an opposing
+Pokémon will only ever have one or two moves) of all opposing Pokémon. For a wild encounter, this will always be
+only a single Pokémon, but may be up to 6 for a trainer battle. If a Pokémon cannot know any moves in the state it
+is generated it, it is given the move Struggle in its first slot.
+
+Wild encounter Pokémon and trainer Pokémon are generated identically, so they follow the same restrictions, those
+being that they can only be Pokémon marked as 'default' (that is, no alternate forms). This also means that 
+wild Pokémon and trainer Pokémon scale at the same rate as you move away from the origin.
+
+Pokémon are generated with a gender (male or female), as well as the possibility of being shiny, but neither state
+is ever displayed in this current implementation.
+
+## Running the Program
+
+The program will run as is, once made. If the source code will not compile via the Makefile, please try again on
+the pyrite virtual machine.

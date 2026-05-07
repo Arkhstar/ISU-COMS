@@ -1,0 +1,2 @@
+26/1 8:00	Implemented recursive Knight's Tour for 5x5 board.
+26/1 8:40	Implemented some runtime optimizations via bitwise operators.

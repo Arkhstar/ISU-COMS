@@ -1,0 +1,11 @@
+Sources for Assignment 1.04, implementing NPC movement for the Pokémon project.
+
+This implementation makes use again of the Heap implementation, this time as a priority queue. NPCs are placed on the map at random, and their type (Hiker, Rival, Pacer, Wanderer, Sentry, Explorer) is chosen at pseudo-random.
+That is, since NPCs cannot spawn on a location where their move speed is infinite, NPCs that attempt to spawn in
+particular environments will have the pool restricted.
+More specifically, if an NPC attempts to spawn on a Mountain or Forest tile, it will always be a Hiker, since only the Hiker can move through Mountains and Forests. Similarly, if an NPC attempts to spawn in Water, it will always be either a Pacer or a Wanderer, since those are the only NPC types that restrict the move biome to the one they spawned in (since Swimmers can only move through Water) while also allowing movement (were a Sentry to spawn in the middle of a lake, it would be entirely inaccessible to the player, which I would consider to be bad design).
+The number of NPCs spawned defaults to 10, but can be manually assigned using the --numtrainers switch, resulting in a value clamped between 0 (resulting in no NPCs spawning) and 1481 (resulting in an NPC on every possible tile).
+
+The Player Character currently does not move. When it is their turn, they simply re-enter the queue and the cost maps are regenerated.
+
+Of course, since the program is currently designed (as per spec) to run infinitely until Ctrl+C, running the program will guarantee a memory leak.

@@ -1,0 +1,27 @@
+27/1 15:55	Begin implementation of terrain, generating a box of '%' filled with '.'
+30/1 12:33	Implemented simplistic terrain generation that places circular 'patches' of tiles
+3/2  13:23	Improved terrain generation to be seed-based, and loosely imitate wave function collapse
+3/2  13:32	Implemented simplistic road generation
+4/2  17:23	Implemented center and market placement
+9/2  20:25	Implemented I/O commands for world movement
+9/2  21:16	Adjusted building frequency based on distance from world center
+9/2  22:24	Aligned gates between maps
+9/2  22:37	Remove gates from world borders
+9/2  22:51	Convert terrain tiles from string to char array
+10/2 20:14	Improved road generation to use a pseudo-random walk, creating smoother paths
+10/2 20:39	Updated center and market placement for new path generation
+12/2 10:07	Updated terrain to use enum instead of characters for tile types
+16/2 23:42	Implemented Dijkstra's Algorithm for pathfinding
+3/3  13:10	Refactor project structure
+3/3  15:49	Spawn functionality for PC and an arbitrary number of NPCs
+3/3  17:17	NPC movement based on Trainer Type
+24/3 16:19	Updated code to run with ncurses
+24/3 17:02	Implemented player driver for the overworld map
+24/3 22:21	Added Battles, Center, and Market placeholder screens + functionality
+24/3 22:58	Added Trainer List screen with scrolling
+31/3 13:05	Ported to C++
+31/3 23:53	Fixed errors
+1/4  17:53	Exception handling for fly input
+7/4  10:20	Added function to access CSV files
+7/4  14:31	Added parsing for each CSV file w/ command line argument for printing
+7/4  20:20	Bug fixes in trainer movement

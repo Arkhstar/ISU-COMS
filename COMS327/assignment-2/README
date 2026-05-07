@@ -1,0 +1,52 @@
+Sources for Assignment 1.10/2, for which I chose 'Assignment 2'.
+
+## Implementation
+
+These sources implement a simple Tron-inspired game against a single AI opponent.
+
+When the game launches, you will be greeted with a simple splash screen asking you to make sure your terminal
+is properly sized to view the game window. This is because, as is quite clear when viewing the screen, the
+curses window for this project is quite large (at least for a terminal), being rendered at 256x120 characters.
+This is as, rather than using curses to draw characters like normal, I am using curses to create a primitive
+pixel renderer wherein each pair of characters creates a square (or square-enough) pixel. As such, you will need
+to resize your terminal to properly view the game window. I know this can easily be done within Windows PowerShell
+via [Ctrl -] and [Ctrl +]. You will know you are rendering the entire curses window when you can see the entirety
+of the caution-tape-esque border. The screen should be appear approximately square-shaped when properly
+proportioned (specifically, it should look like a 128x120 rectangle). Once you are happy with your screen set up,
+you may press 'Space' to begin the game (as described at the bottom of the window). This will bring you to the
+game screen.
+
+The game screen initially consists of three parts: a black background, a blue pixel in the top left (representing
+the player character's biker), and a red pixel in the bottom right (representing the opposing biker). The game
+will begin once you begin to move. Movement is performed via WASD (as is convention for computer games nowadays).
+Once you begin moving, you will not be allowed to stop. Attempting to move in the direction you are currently
+moving in will cause you to speed up (up to a fixed value). You may turn by attempting to move in a direction
+orthogonal to your current movement direction. Note, however, that turning will reduce your speed. You may not
+turn around completely in a single move -- if you press the direction opposite of your current direction of
+motion, you will brake, reducing your speed at the same rate as performing a turn. Once the game begins, the
+opposing biker will begin to move towards you, attempting to cut you off. Their AI is inspired by the ghosts of
+Pac-Man, specifically Blinky, though they will attempt to preserve their life over being aggressive. As both
+bikers move, they will leave behind a trail of their corresponding color. Making contact with your own trail, or
+the trail of your enemy, will result in you exploding. There is a small grace area on your end of your own trail
+that will not kill you, which is indicated by a slightly darker shade of blue than the rest of the trail. If you
+collide directly with the opposing biker, you will both die, resulting in a draw match. To give a slight edge
+to the player, the player's biker is allowed to screen warp (just like in Pac-Man), while the AI will never do so
+intentionally. Furthermore, the opposing biker has its max speed reduced by 2 units as compared to the player
+biker's max speed. Efforts are made to check each step of movement when moving at high speeds, to prevent
+tunneling. Once a biker has died, the game will stop updating, and an explosion will briefly appear over the
+point of impact. The result of the game (Draw, Victory, Defeat) will be displayed in the top left corner of the
+game window. You may press 'Q' (importantly, the capital version and not the lowercase version) to exit the game
+at this time. You may also press 'Q' while the game is running to quit early, if you so desire.
+
+The application has its framerate capped at approximately 20 FPS, as movement is frame-based rather than delta
+based. This prevents move speed from becoming excessive and difficult to control -- a necessity for the
+relatively small map size. Keyboard input is handled via a background thread that reads from stdin, the first
+major source of effort within the project (I haven't used POSIX a whole lot prior, as most of my personal work
+uses Win32; the second major source being figuring out how the AI should work). This allows input to be queued
+and polled (much as you may poll keyboard events using SDL or SFML), which creates nice UX alongside helping to
+facilitate the real-time aspect of the game by preventing input build-up.
+
+## Running the Program
+
+The program will run as is, once made. If the source code will not compile via the Makefile, please try again on
+the pyrite virtual machine. I have ensured it will run there.

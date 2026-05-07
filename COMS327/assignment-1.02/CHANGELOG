@@ -1,0 +1,12 @@
+27/1 15:55	Begin implementation of terrain, generating a box of '%' filled with '.'
+30/1 12:33	Implemented simplistic terrain generation that places circular 'patches' of tiles
+3/2  13:23	Improved terrain generation to be seed-based, and loosely imitate wave function collapse
+3/2  13:32	Implemented simplistic road generation
+4/2  17:23	Implemented center and market placement
+9/2  20:25	Implemented I/O commands for world movement
+9/2  21:16	Adjusted building frequency based on distance from world center
+9/2  22:24	Aligned gates between maps
+9/2  22:37	Remove gates from world borders
+9/2  22:51	Convert terrain tiles from string to char array
+10/2 20:14	Improved road generation to use a pseudo-random walk, creating smoother paths
+10/2 20:39	Updated center and market placement for new path generation

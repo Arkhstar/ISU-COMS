@@ -1,0 +1,35 @@
+Sources for Assignment 1.01, implementing Terrain Generation for the Pokemon project.
+
+This implementation generates terrain in three main passes within the `generate_terrain` method.
+
+The first pass uses a queue of vector2s (that is, a pair of integers), to generate the 'biome' tiles for the map.
+This process places 7 initial 'seeds' onto the map:
+	- one 'mountain' ('%') tile, placed along the border.
+	- one 'forest' ('^') tile, placed closer to the center.
+	- two 'plains' ('.') tiles, placed randomly.
+	- two 'grass' (':') tiles, placed randomly.
+	- one 'water' ('~') tile, placed randomly.
+The map is then filled by queueing and processing tiles, spreading outwards from the 'seeded' tiles, with each
+tile being defined by its neighboring tiles in a process conceptually inspired by wave function collapse. It is
+worth noting that no restrictions are placed upon the positioning of the plains and grass tiles, and thus it is
+possible for the two seeds to be subsumed by each other during generation.
+This pass fulfills all of the requirements regarding the 'biome' tiles.
+
+The second pass picks the locations of the exit 'gates' along the map border, as well as an x and y coordinate
+where each gate will be connected. Paths are drawn linearly from each gate to the designated x or y coordinate,
+and then across on the row or column associated with the x or y coordinate. This is the same process as was
+explained in class.
+This pass fulfills all of the requirements regarding the 'path' tiles.
+
+The third pass picks the location of the 'town,' which constitues a 3x3 circle of plains (.) tiles, as well as the
+pokemon center and pokemart. A random path tile that occurs along the connective paths is chosen to be the center
+of the town, and the clearing of plains is drawn around it. Two indices are chosen at random during this process,
+and they are assigned to be the center and market. Since the center and market are placed in the plains clearing,
+it is always possible to reach them without passing through tall grass. Note that this pass will not overwrite
+any path tiles written during the previous pass.
+This pass fulfills all of the requirements regarding the pokemon center and pokemart.
+
+The resulting terrain map is stored as a string of 1701 (81x21) characters. The '81st' character of each row
+is not present on the actual map, and is instead used to format the string for printing. Each '81st' character
+is a newline ('\n'), aside from the final character which terminates the string ('\0'). The result is an 80x21
+playing field, which satisfies the terrain size requirement.

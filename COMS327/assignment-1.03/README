@@ -1,0 +1,7 @@
+Sources for Assignment 1.03, implementing the Distance Map for NPCs for the Pokémon project.
+
+This implementation makes use of Sheaffer's Heap implementation to execute Dijkstra's Algorithm in the
+`get_npc_cost_map(...)` function of the trainer. This function takes in a `travel_type` parameter, which determines
+which cost table (PC, Hiker, Rival/Other, Swimmer) to reference. The resulting distance map is then printed to
+the terminal via `print_npc_cost_map(...)`, alongside a label to signify which distance map was computed
+(in this implementation, that is Hiker and then Rival).

@@ -1,0 +1,23 @@
+Sources for Assignment 1.02, implementing the World Map and Movement Commands for the Pokémon project.
+
+This implementation uses a while loop and switch statement to allow for overworld traversal using the 5 designated
+movement commands (n, s, e, w, f; case in-sensitive), as well as the quit command (q; case in-sensitive). Unknown
+or malformed commands are met with an 'Unknown command' error message in the console.
+
+The `generate_terrain(...)` has been updated to include the additional parameters `world_seed`, `world_pos_x`, and
+`world_pos_y`:
+   The world_pos parameters are used in the calculation for whether or not a town should be drawn, as
+well as whether a town should include both or only one building type (C or M), following the provided linear formula
+for the frequency of their appearance.
+   Additionally, the world_pos parameters are used with the `world_seed` to generate the gates dynamically. Since
+the world map is constructed in a grid-like pattern, we know that the N gate of a map (X, Y) must be the same as
+the S gate of map (X, Y-1), since N is in the -Y direction. Similarly, the W gate of a map (X, Y) must be the
+same as the E gate of map (X-1, Y). Therefore, if fN(world_seed, X, Y) is a function that generates the position of
+the N gate for map (X, Y), then fN(world_seed, X, Y+1) will be the position of the N gate for map (X, Y+1), which is
+the same as the position for the S gate for map (X, Y). This follows similarly for a function fW in the horizontal
+direction. Therefore, since the world_seed is constant for each World Map, we can compute the locations of each
+exit gate, and have them sync up across consecutive Terrain Maps, using only two functions that are evaluated
+during generation and without having to store nor read gate locations.
+
+Finally, the path generation algorithm was updated, allowing for less rigid path structures, as well as
+preventing gates from being drawn along the world borders.

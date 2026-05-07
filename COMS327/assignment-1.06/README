@@ -1,0 +1,20 @@
+Sources for Assignment 1.06, implementing map traversal and porting to C++.
+
+## Implementation
+
+This implementation ports the codebase to C++. Primarily, this involves converting structs to classes and adopting
+an OOP design. Some inheritance is implemented, exclusively regarding Trainers.
+
+## Known Issues
+
+In some cases, it is possible to induce a SIGSEGV. Which cases? If I knew, they wouldn't induce a segmentation
+fault. There's not enough time left before this assignment is due for me to fully debug them, so I am forced to
+submit this assignment with the error included. It is rare and inconsistent enough that it should not impede upon
+your ability to assess this submission, unless you are to go out of your way looking for it. I have some potential
+leads to follow regarding this issue, but currently not the time to follow them. If you do manage to deduce
+anything regarding this issue in your grading process, your input would be greatly appreciated.
+
+## Running the Program
+
+The program will run as is, once made. If the source code will not compile via the Makefile, please try again on
+the pyrite virtual machine.

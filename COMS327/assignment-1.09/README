@@ -1,0 +1,41 @@
+Sources for Assignment 1.09, implementing Pokémon battles.
+
+## Implementation
+
+Whenever a battle launches, instead of the placeholder screen from before, a combat UI is implemented. Using the
+number keys (1-4), you can navigate the Main Battle Menu (choosing between Fight, Bag, Flee, and Pokémon), the
+Fight Menu (picking between your available moves), the Bag Menu (using a Potion, Revive, or Pokeball), and the
+Pokémon Menu (picking between your party members). You can return from a submenu by way of the Escape key. If your
+active pokemon dies, you are given the option to pick between remaining party members. If all of your party members
+are dead, a lose message will appear, and combat will end. Alternatively, if all of the opponent's party members
+are dead, a win message will appear, similarly ending combat.
+While in combat, various information (such as attack results) will be presented sequentially. You may use the
+Escape key to continue.
+An opposing pokémon will use a random attack each turn until it dies. When fighting a trainer, the trainer will
+then send out their next living Pokémon.
+When fighting a wild pokémon, you are allowed to perform the flee action and to use a pokéball. If you have an
+open space in your party, using a pokéball on a wild pokemon will succeed, and add the pokémon will be added to your
+party. If you do not have an open space, the pokéball will fail and the wild pokémon will run away. The flee
+action has a flat 50% to succeed.
+
+Using the 'B' button (distinctly the capital version, as the lowercase 'b' is a movement command) will open the
+bag menu. This will allow you to use a potion or revive on a party member outside of combat. Your current item
+counts are also displayed, alongisde the health of your party members.
+
+Upon visiting a Pokémon Center, the health of all of your Pokémon is reset to max, and defeated Pokémon will be
+revived. Similarly, visitng a Pokémart will reset your stock of all items to 10.
+
+## Known Issues
+
+Sometimes, when you attempt to change overworld maps, everything freaks out. What do I mean by that? Well, it's
+hard to explain -- doubly so considering that nothing has changed on that front since I wrote the code some
+weeks ago. I've checked through the entire thing multiple times, and I don't know why it happens sometimes.
+I do know that it is not anything new I've introduced, either. As you can assume by how close I am with submitting
+this to the deadline, there is physically not enough time to figure out why it is doing this, especially since
+I've spent the last 10-or-so hours breaking this thing apart. It is what it is at this point. That's that and this
+is this.
+
+## Running the Program
+
+The program will run as is, once made. If the source code will not compile via the Makefile, please try again on
+the pyrite virtual machine.

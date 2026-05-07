@@ -1,0 +1,10 @@
+25/4 10:32	Created input handler class (POSIX thread T-T)
+25/4 11:24	Created backbuffer class
+25/4 12:32	Created splash screen
+25/4 12:46	Velocity-based movement for Bikers (w/ velocity cap)
+25/4 13:11	Added trail via circular buffer
+28/4 18:31	Snapped velocity movement to grid (cleaner gameplay)
+28/4 20:26	Finished basic enemy AI (loosely Pac-Man inspired)
+28/4 21:11	Added game over screen (Draw, Victory, Defeat)
+28/4 21:30	Make the AI a bit smarter, so it doesn't suicide as often
+28/4 22:32	Bug fixes
