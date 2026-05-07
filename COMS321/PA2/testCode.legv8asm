@@ -1,0 +1,55 @@
+SUBIS X17, X16, #-5
+B label_2
+label_1:
+ADD X0, X1, X2
+ADDI X3, X4, #9
+ADDI X5, X6, #-24
+label_x:
+BR LR
+label_2:
+AND X7, X8, X9
+ANDI X10, X11, #1
+ANDI X12, X13, #-2
+B.EQ label_3
+B.NE label_3
+B.HS label_3
+B.LO label_3
+B.MI label_3
+B.PL label_3
+B.VS label_3
+B.VC label_3
+B.HI label_3
+B.LS label_3
+B.GE label_3
+B.LT label_3
+B.GT label_3
+B.LE label_3
+label_3:
+BL label_x
+CBNZ XZR, label_4
+CBZ XZR, label_4
+label_4:
+EOR X0, X1, X2
+EORI X0, X1, #3
+EORI X23, SP, #-52
+LDUR XZR, [LR, #8]
+LDUR FP, [SP, #-16]
+LSL XZR, X4, #9
+LSL XZR, X5, #-2
+LSR XZR, X6, #9
+LSR XZR, X7, #-2
+ORR X0, X1, X2
+ORRI X0, X1, #3
+ORRI X23, SP, #-52
+STUR XZR, [LR, #8]
+STUR XZR, [SP, #-16]
+SUB X19, X20, X21
+SUBI X20, X19, #3
+SUBI X20, X19, #-5
+SUBS X15, X16, X17
+SUBIS X17, X16, #3
+MUL X0, X1, X2
+PRNT XZR
+PRNL
+DUMP
+HALT

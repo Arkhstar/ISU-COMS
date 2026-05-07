@@ -1,0 +1,150 @@
+// COMS 3210 Programming Assignment 1
+
+// "main"
+ADD X19, XZR, XZR // create array at address 0, stored in saved register X19
+ADDI X20, XZR, #512 // define N, stored in saved register X20
+ADD X0, X19, XZR // X0 = &a[0]
+ADD X1, X20, XZR // X1 = N
+BL fill // fill(a, N)
+ADD X0, X19, XZR // X0 = &a[0]
+ADD X1, X20, XZR // X1 = N
+BL is_sorted // is_sorted(a, N)
+ADD X0, X19, XZR // X0 = &a[0]
+ADD X1, X20, XZR // X1 = N
+BL stoopid_sort // stoopid_sort(a, N)
+ADD X0, X19, XZR // X0 = &a[0]
+ADD X1, X20, XZR // X1 = N
+BL is_sorted // is_sorted(a, N)
+B exit_main // exit "main" and quit the program (or rather call HALT as per assignment instructions)
+
+// void swap(int* a, int i, int j)
+swap:
+LSL X1, X1, #3 // convert i to bytes
+ADD X1, X1, X0 // X1 = &a[i]
+LSL X2, X2, #3 // convert j to bytes
+ADD X2, X2, X0 // X2 = &a[j]
+LDUR X9, [X1, #0] // X9 = a[i]
+LDUR X10, [X2, #0] // X10 = a[j]
+STUR X10, [X1, #0] // a[i] = a[j]
+STUR X9, [X2, #0] // a[j] = a[i]
+BR LR
+
+// int max_index(int* a, int n, int m)
+max_index:
+LSL X9, X1, #3 // X9 = n as bytes
+ADD X9, X9, X0 // X9 = &a[n]
+LDUR X9, [X9, #0] // X9 = a[n]
+LSL X10, X2, #3 // X10 = m as bytes
+ADD X10, X10, X0 // X10 = &a[m]
+LDUR X10, [X10, #0] // X10 = a[m]
+SUBS XZR, X9, X10 // set flags for comparison a[n] > a[m]
+ADD X0, X1, XZR // default n as return value
+B.GT max_index_end // if a[n] > a[m], then go straight to return
+ADD X0, X2, XZR // switch to m as return value
+max_index_end:
+BR LR
+
+// int find_largest(int* a, int start, int size)
+find_largest:
+SUBIS XZR, X2, #1 // set flags for comparison size == 1
+B.NE find_largest_rec // size != 1, jump past
+ADD X0, X1, XZR // set start as return value
+BR LR
+find_largest_rec:
+SUBI SP, SP, #32 // allocate space on the stack
+STUR LR, [SP, #0] // save link register
+STUR X0, [SP, #8] // save the array address
+STUR X1, [SP, #16] // save the start index
+STUR X2, [SP, #24] // save the size
+LSR X2, X2, #1 // X2 = size / 2
+BL find_largest // 'result 1': find_largest(a, start, size / 2)
+LDUR X2, [SP, #24] // X2 = size
+LDUR X1, [SP, #16] // X1 = start
+LSR X9, X2, #1 // X9 = size / 2
+ADD X1, X1, X9 // X1 = start + size / 2
+ADDI X2, X2, #1 // X2 = size + 1
+LSR X2, X2, #1 // X2 = (size + 1) / 2
+STUR X0, [SP, #16] // save result 1
+LDUR X0, [SP, #8] // X0 = &a[0]
+BL find_largest // 'result 2': find_largest(a, start + size / 2, (size + 1) / 2)
+ADD X2, X0, XZR // X2 = result 2
+LDUR X1, [SP, #16] // X1 = result 1
+LDUR X0, [SP, #8] // X0 = &a[0]
+BL max_index // max_index(a, result 1, result 2)
+LDUR LR, [SP, #0] // reload the link register
+ADDI SP, SP, #32 // unallocate space on the stack
+BR LR // X0 is already the correct value
+
+// void stoopid_sort(int* a, int size)
+stoopid_sort:
+ADD X9, XZR, XZR // X9 (i) = 0
+stoopid_sort_loop:
+SUBI X10, X1, #1 // X10 = size - 1
+SUBS XZR, X9, X10 // set flags for i < size - 1
+B.GE stoopid_sort_loop_end
+SUBI SP, SP, #32 // allocate stack space
+STUR LR, [SP, #0] // save LR
+STUR X0, [SP, #8] // save &a[0]
+STUR X1, [SP, #16] // save size
+STUR X9, [SP, #24] // save i
+SUB X2, X1, X9 // X2 = size - i
+ADD X1, XZR, XZR // X1 = 0
+BL find_largest // find_largest(a, 0, size - i): returns as X0 = n
+LDUR X1, [SP, #24] // X1 = i
+LDUR X2, [SP, #16] // X2 = size
+SUB X2, X2, X1 // X2 = size - i
+SUBI X2, X2, #1 // X2 = size - i - 1
+ADD X1, X0, XZR // X1 = n
+LDUR X0, [SP, #8] // X0 = &a[0]
+BL swap // swap(a, n, size - i - 1)
+LDUR X9, [SP, #24] // X9 = i
+LDUR X1, [SP, #16] // X1 = size
+LDUR X0, [SP, #8] // X0 = &a[0]
+LDUR LR, [SP, #0] // reload LR
+ADDI SP, SP, #32 // unallocate stack space
+ADDI X9, X9, #1 // i++
+B stoopid_sort_loop
+stoopid_sort_loop_end:
+BR LR
+
+// void fill(int* a, int n)
+fill:
+SUBI X9, X1, #1 // X9 (i) = n - 1
+fill_loop:
+SUBS XZR, X9, XZR // set flags for i >= 0
+B.LT fill_loop_end
+SUB X10, X1, X9 // X10 = n - i
+SUBI X10, X10, #1 // X10 = n - i - 1
+LSL X10, X10, #3
+ADD X10, X10, X0 // X10 = &a[n - i - 1]
+STUR X9, [X10, #0] // a[n - i - 1] = i
+SUBI X9, X9, #1 // i--
+B fill_loop
+fill_loop_end:
+BR LR
+
+// int is_sorted(int* a, int size)
+is_sorted:
+LSL X1, X1, #3
+ADDI X9, XZR, #8 // X9 (i) = 8 (1)
+is_sorted_loop:
+SUBS XZR, X9, X1 // set flags for i < size
+B.GE is_sorted_loop_end
+ADD X10, X9, X0 // X10 = &a[i]
+LDUR X11, [X10, #0] // X11 = a[i]
+SUBI X10, X10, #8 // i = i - 1
+LDUR X10, [X10, #0] // X10 = a[i - 1]
+SUBS XZR, X11, X10 // set flags for a[i] >= a[i - 1]
+B.LT is_sorted_loop_end
+ADDI X9, X9, #8 // i++
+B is_sorted_loop
+is_sorted_loop_end:
+ADD X0, XZR, XZR // X0 = 0
+SUB X9, X9, X1 // X9 = i - size
+CBNZ X9, is_sorted_return
+ADDI X0, XZR, #1 // X0 = 1
+is_sorted_return:
+BR LR
+
+exit_main:
+HALT

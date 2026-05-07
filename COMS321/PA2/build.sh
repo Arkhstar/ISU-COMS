@@ -1,0 +1,1 @@
+g++ disassembler.cpp -w -o disassembler
